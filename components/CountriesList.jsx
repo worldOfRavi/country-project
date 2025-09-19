@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import CountriCard from "./CountriCard.jsx";
 import CountryListShimmer from "./CountryListShimmer.jsx";
-import { UseWindow } from "../hooks/useWindow.jsx";
 // import countriesData from "../countrisData.js";
 
 const CountriesList = ({ query }) => {
   const [countriesData, setCountiresData] = useState([]);
-  const windowSize = UseWindow();
   
 
   
@@ -35,9 +33,7 @@ const CountriesList = ({ query }) => {
 
   return (
     <>
-      {/* <div style={{textAlign:"center"}}>{windowSize.width} X {windowSize.height}</div> */}
       <div className="countries-container">
-      {/* <CountryListShimmer /> */}
         {filteredCountires.length > 0
           ? filteredCountires.map((country, id) => {
               return (

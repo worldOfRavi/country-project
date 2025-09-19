@@ -1,10 +1,9 @@
 import React, { useContext, useEffect, useState } from 'react'
 
 import './CountryDetail.css'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import CountryDetailShimmer from './CountryDetailShimmer';
 import { ThemeContext } from '../contexts/ThemeContext';
-import { UseWindow } from '../hooks/useWindow';
 
 export default function CountryDetail() {
 //   const countryName = new URLSearchParams(location.search).get('name')
@@ -17,7 +16,6 @@ const [isDark] = useContext(ThemeContext);
 
   const [countryData, setCountryData] = useState(null);
   const [foundError, setFoundError] = useState(false);
-  const windowSize = UseWindow();
 
   useEffect(() => {
     fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`)
